@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
 import { SITE } from "@/data/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const fraunces = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  axes: ["opsz", "SOFT"],
+  weight: ["600", "700"],
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({

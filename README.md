@@ -6,12 +6,16 @@
 </p>
 
 <p align="left">
-  <a href="https://iamhuitron.vercel.app/"><img src="https://img.shields.io/badge/Production_URL-iamhuitron.vercel.app-059669?style=flat-square&logo=vercel&logoColor=white" alt="Live Site" /></a>
-  <a href="https://github.com/iamhuitron"><img src="https://img.shields.io/badge/Author-@iamhuitron-1e293b?style=flat-square&logo=github&logoColor=white" alt="Author" /></a>
-  <a href="https://github.com/Xaol-Studio"><img src="https://img.shields.io/badge/Studio-@Xaol--Studio-059669?style=flat-square&logo=github&logoColor=white" alt="Studio" /></a>
-  <img src="https://img.shields.io/badge/Next.js-16%20(Turbopack)-black?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/Tailwind-v4%20(CSS--First)-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <a href="https://iamhuitron.vercel.app/"><img src="https://img.shields.io/badge/PRODUCTION_URL-iamhuitron.vercel.app-B89758?style=for-the-badge&logo=vercel&logoColor=FAF8F5&labelColor=141210" alt="Live Site" /></a>
+  <a href="https://github.com/iamhuitron"><img src="https://img.shields.io/badge/AUTHOR-@iamhuitron-1D1A16?style=for-the-badge&logo=github&logoColor=D4B87A&labelColor=141210" alt="Author" /></a>
+  <a href="https://github.com/Xaol-Studio"><img src="https://img.shields.io/badge/STUDIO-@Xaol--Studio-1D1A16?style=for-the-badge&logo=github&logoColor=D4B87A&labelColor=141210" alt="Studio" /></a>
+</p>
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Next.js-16_(Turbopack)-1D1A16?style=flat-square&logo=next.js&logoColor=D4B87A&labelColor=141210" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-1D1A16?style=flat-square&logo=react&logoColor=D4B87A&labelColor=141210" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tailwind-v4_(CSS--First)-1D1A16?style=flat-square&logo=tailwindcss&logoColor=D4B87A&labelColor=141210" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Design_System-Sartorial_Dark_Editorial-1B3B2B?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="Design System" />
 </p>
 
 > Miguel Delgado's personal engineering portfolio — Next.js 16, React 19, TypeScript, Tailwind CSS v4. Project data pulls live from the GitHub REST API (stars, primary language, last commit), so updating a repo updates the site automatically.
