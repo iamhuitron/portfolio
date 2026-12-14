@@ -53,7 +53,18 @@ export async function getRepoData(
   }
 }
 
-/** First Markdown or HTML <img> reference in the repo's README, if any. */
+function isBadgeOrSvgUrl(url: string): boolean {
+  const lower = url.toLowerCase();
+  return (
+    lower.includes("shields.io") ||
+    lower.includes("badge") ||
+    lower.includes("komarev") ||
+    lower.includes("github-readme-stats") ||
+    lower.split("?")[0].endsWith(".svg")
+  );
+}
+
+/** First non-badge Markdown or HTML <img> reference in the repo's README, if any. */
 export async function getRepoReadmeImage(
   owner: string,
   repo: string,
@@ -68,13 +79,16 @@ export async function getRepoReadmeImage(
     if (!json.content) return null;
     const text = Buffer.from(json.content, "base64").toString("utf-8");
 
-    const markdownImage = text.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/);
-    if (markdownImage) return markdownImage[1];
+    const candidates: string[] = [];
+    for (const m of text.matchAll(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g)) {
+      candidates.push(m[1]);
+    }
+    for (const m of text.matchAll(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/gi)) {
+      candidates.push(m[1]);
+    }
 
-    const htmlImage = text.match(/<img[^>]+src=["']([^"']+)["']/i);
-    if (htmlImage) return htmlImage[1];
-
-    return null;
+    const valid = candidates.find((url) => !isBadgeOrSvgUrl(url));
+    return valid ?? null;
   } catch {
     return null;
   }

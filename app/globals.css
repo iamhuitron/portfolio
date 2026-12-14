@@ -116,14 +116,9 @@
     background-size: 100% 1px;
   }
 
-  /* Fraunces gets noticeably more characterful — higher-contrast, more
-     ink-trap detail — at a high optical size. Reserved for the few big
-     display lines (hero name, page headlines) rather than every heading,
-     so the effect stays a deliberate accent instead of the default. */
+  /* Slightly tighter tracking on large display headings. */
   .font-display-lg {
-    font-variation-settings:
-      "opsz" 120,
-      "SOFT" 20;
+    letter-spacing: -0.02em;
   }
 }
 

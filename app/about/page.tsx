@@ -1,26 +1,25 @@
-import { GraduationCap, Briefcase, Sparkles } from "lucide-react";
+import { Award, Briefcase, GraduationCap, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Chip } from "@/components/ui/Chip";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SITE } from "@/data/site";
 
 const SKILLS: Record<string, string[]> = {
-  Languages: ["Python", "TypeScript", "SQL", "JavaScript", "Go", "Java", "PHP"],
-  "Data & Engineering": [
-    "DuckDB (OLAP)",
-    "Apache Arrow",
-    "Parquet",
+  Languages: ["TypeScript", "JavaScript", "Python", "SQL", "Go", "Java", "PHP"],
+  "Frontend, Mobile & Data": [
     "Next.js",
     "React",
     "React Native / Expo",
-    "PostgreSQL",
-    "SQLite",
-    "Git & CI/CD",
+    "Tailwind CSS",
+    "DuckDB (OLAP)",
+    "Apache Arrow & Parquet",
+    "PostgreSQL & SQLite",
+    "GitHub Actions (CI/CD)",
   ],
   "Currently exploring": [
     "German",
-    "Embedded Data Lakes & Columnar Storage",
-    "Econometrics & Financial Time Series",
+    "Web Workers & Client-Side Perf",
+    "Embedded Columnar Data Lakes",
   ],
 };
 
@@ -36,22 +35,19 @@ export default function AboutPage() {
 
       <Reveal>
         <p className="mt-8 text-lg leading-relaxed text-muted">
-          I am a software developer and Informatics student at {SITE.university}.
-          I build web and mobile products, automation workflows, and data tools
-          with a focus on maintainable systems and useful outcomes.
+          I am a Full-Stack and Frontend software developer and Informatics student at{" "}
+          {SITE.university}. I build web and mobile applications, fiscal automation tools,
+          and data engineering pipelines with a focus on maintainable architecture and verifiable business rules.
         </p>
         <p className="mt-4 text-lg leading-relaxed text-muted">
-          Before moving into software, I worked in accounting and reporting for
-          a municipal government office. That experience still shapes how I
-          work: I care about structure, edge cases, and software people can
-          trust with important information.
+          Before moving into software, I worked in accounting and reporting for a municipal government office. That experience shapes how I write code: I care about edge cases, strict invariants, and software teams can trust with critical financial data.
         </p>
       </Reveal>
 
       {SITE.resumeUrl && (
         <Reveal delay={0.1} className="mt-6">
-          <ButtonLink href={SITE.resumeUrl} external variant="outline">
-            Download résumé
+          <ButtonLink href={SITE.resumeUrl} variant="outline">
+            View CV (EN / ES)
           </ButtonLink>
         </Reveal>
       )}
@@ -59,34 +55,71 @@ export default function AboutPage() {
       <Reveal delay={0.1}>
         <section className="mt-16 border-t border-line/25 pt-10">
           <div className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
-            <GraduationCap size={14} aria-hidden />
-            Education
+            <Award size={14} aria-hidden />
+            Leadership &amp; Recognition
           </div>
-          <h2 className="font-display text-xl text-paper">{SITE.university}</h2>
-          <p className="mt-1 text-muted">{SITE.degree} · 3rd semester, in progress</p>
-          <p className="mt-3 max-w-lg text-sm text-muted">
-            Planning a semester exchange abroad once I clear the credit
-            threshold — currently weighing Germany and South Korea, and
-            picking up German alongside my coursework in the meantime.
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-display text-xl text-paper">
+              Google Student Ambassador 2026
+            </h2>
+            <span className="font-mono text-xs text-accent">2026 – Present</span>
+          </div>
+          <p className="mt-1 text-muted">
+            Google Developer Ecosystem · {SITE.university}
           </p>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+            Selected as an official Google Student Ambassador for the 2026 cohort at UNAM FES Cuautitlán, representing Google developer technologies, AI tooling, and student tech community initiatives on campus.
+          </p>
+        </section>
+      </Reveal>
+
+      <Reveal delay={0.12}>
+        <section className="mt-12 border-t border-line/25 pt-10">
+          <div className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
+            <Briefcase size={14} aria-hidden />
+            Experience
+          </div>
+
+          <div className="space-y-8">
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-display text-xl text-paper">
+                  Co-Founder &amp; Software Developer
+                </h2>
+                <span className="font-mono text-xs text-muted">2026 – Present</span>
+              </div>
+              <p className="mt-1 text-muted">XAOL Software Studio</p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+                Architecting and shipping full-stack web applications, deterministic TypeScript POS/fiscal engines (PyME Manager Core), and custom digital tools for local SMEs.
+              </p>
+            </div>
+
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-display text-xl text-paper">
+                  Accounting &amp; Administrative Assistant
+                </h2>
+                <span className="font-mono text-xs text-muted">Apr 2025 – Nov 2025</span>
+              </div>
+              <p className="mt-1 text-muted">Municipal Government of Zumpango</p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+                Bank reconciliation, ledger control (Aspel &amp; Excel), and fiscal compliance reporting backed by a technical degree in Fiscal-Accounting Computing. Statix and CFDI Sentinel grew directly out of this domain experience.
+              </p>
+            </div>
+          </div>
         </section>
       </Reveal>
 
       <Reveal delay={0.15}>
         <section className="mt-12 border-t border-line/25 pt-10">
           <div className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
-            <Briefcase size={14} aria-hidden />
-            Experience
+            <GraduationCap size={14} aria-hidden />
+            Education
           </div>
-          <h2 className="font-display text-xl text-paper">
-            Accounting &amp; Administrative Assistant
-          </h2>
-          <p className="mt-1 text-muted">Municipal government office</p>
-          <p className="mt-3 max-w-lg text-sm text-muted">
-            Reconciliation, reporting, and day-to-day administrative finance
-            work, backed by a technical certification in Fiscal-Accounting
-            Computing. Statix, one of the projects on this site, grew
-            directly out of that work.
+          <h2 className="font-display text-xl text-paper">{SITE.university}</h2>
+          <p className="mt-1 text-muted">B.S. in Informatics ({SITE.degree}) · In progress</p>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+            Planning an academic exchange abroad once clearing credit thresholds—currently weighing Germany and South Korea while studying German alongside coursework.
           </p>
         </section>
       </Reveal>
@@ -117,8 +150,7 @@ export default function AboutPage() {
       <Reveal delay={0.25}>
         <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-line/25 pt-10">
           <p className="text-sm text-muted">
-            Outside of code: weightlifting three times a week, boxing on the
-            side — same discipline, different muscle.
+            Outside of code: weightlifting three times a week and boxing — same discipline, different muscle.
           </p>
           <ButtonLink href="/contact" variant="outline">
             Start a conversation

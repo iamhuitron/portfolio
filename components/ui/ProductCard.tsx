@@ -29,7 +29,6 @@ export function ProductCard({
         target="_blank"
         rel="noopener noreferrer"
         className="block"
-        aria-label={`${linkLabel}: ${project.title}`}
         tabIndex={-1}
         aria-hidden="true"
       >

@@ -26,29 +26,85 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SEO_TITLE = "Miguel Delgado — Full-Stack & Frontend Software Engineer";
+const SEO_DESCRIPTION =
+  "Miguel Delgado — Full-Stack & Frontend Engineer (Next.js, TypeScript, Python) & Google Student Ambassador building FinTech and data-driven web apps.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.siteUrl),
   title: {
-    default: `${SITE.name} — ${SITE.role}`,
+    default: SEO_TITLE,
     template: `%s — ${SITE.name}`,
   },
-  description:
-    "Software developer and UNAM Informatics student building practical web, mobile, automation, data, AI, and FinTech products.",
+  description: SEO_DESCRIPTION,
+  keywords: [
+    "Full-Stack Software Engineer",
+    "Frontend Engineer TypeScript React Next.js",
+    "React Native Mobile Developer",
+    "Python Data Engineering",
+    "FinTech Software Developer Mexico",
+    "Client-Side Web Performance",
+    "Google Student Ambassador 2026",
+    "UNAM Software Developer",
+    "Automated Testing & CI/CD",
+    "Fiscal & Financial Systems Engineering",
+  ],
   authors: [{ name: SITE.fullName, url: SITE.github }],
   creator: SITE.fullName,
   openGraph: {
     type: "website",
-    title: `${SITE.name} — ${SITE.role}`,
-    description:
-      "Software developer and UNAM Informatics student building practical software products and data-driven tools.",
-    siteName: SITE.name,
+    locale: "en_US",
+    url: SITE.siteUrl,
+    siteName: `${SITE.name} — Software Engineer`,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Miguel Delgado — Full-Stack & Frontend Engineer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.role}`,
+    title: SEO_TITLE,
     description:
-      "Software developer and UNAM Informatics student building practical software products.",
+      "Full-Stack & Frontend Engineer (Next.js, TypeScript, Python) & Google Student Ambassador.",
+    images: ["/opengraph-image"],
   },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Miguel Delgado",
+  alternateName: "Ian Miguel Delgado Huitron",
+  url: SITE.siteUrl,
+  jobTitle: "Full-Stack & Frontend Software Engineer",
+  award: "Google Student Ambassador 2026",
+  worksFor: {
+    "@type": "Organization",
+    name: "XAOL Software Studio",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "UNAM FES Cuautitlán",
+  },
+  knowsAbout: [
+    "Full-Stack Software Engineering",
+    "Frontend Development (Next.js, React, TypeScript)",
+    "React Native & Expo Mobile Development",
+    "Python Data Engineering (DuckDB, Apache Arrow, Parquet)",
+    "FinTech & SAT CFDI 4.0 Systems",
+    "Client-Side Web Performance & Web Workers",
+    "PostgreSQL & SQLite",
+    "Automated Testing (Vitest, pytest)",
+    "CI/CD (GitHub Actions)",
+    "Fiscal & Financial Systems Engineering",
+  ],
+  sameAs: [SITE.github, SITE.linkedin],
 };
 
 export default function RootLayout({
@@ -60,7 +116,10 @@ export default function RootLayout({
       className={`${fraunces.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Person", "name": "Miguel Delgado Huitrón", "url": "https://iamhuitron.vercel.app", "jobTitle": "Software Engineer", "worksFor": { "@type": "Organization", "name": "XAOL Studio" }, "alumniOf": "UNAM FES Cuautitlán", "sameAs": ["https://github.com/iamhuitron", "https://www.linkedin.com/in/iamhuitron"] }) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         <MotionConfig reducedMotion="user">
           <a
             href="#main-content"

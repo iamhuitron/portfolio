@@ -23,20 +23,20 @@ export function InternshipCta() {
   return (
     <section className="mx-auto max-w-6xl px-6 pb-24 pt-4 sm:pb-32">
       <Reveal>
-        <div className="grid gap-8 rounded-sm border border-line/35 bg-ink-soft/30 p-8 sm:p-12 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div className="grid gap-8 rounded-sm border border-line/35 bg-ink-soft/30 p-8 sm:gap-12 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs uppercase tracking-widest text-emerald-400">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Immediate Availability
+              Available for Engineering Roles
             </div>
-            <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4.25rem)] font-medium leading-[0.98] text-paper">
-              Ready to build, scale, and deliver.
+            <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,3.85rem)] font-medium leading-[1.02] text-paper">
+              Open to Software Engineering Roles.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              I am actively seeking Software Engineering roles and I am open to taking on freelance projects through my agency, XAOL Studio. Whether you need to scale your engineering team or build a digital product from scratch, I deliver clean, reliable, and scalable software.
+              I am actively seeking Frontend, Full-Stack, or Software Engineering Intern / Junior roles where strong TypeScript execution, data integrity, and ownership of end-to-end delivery add immediate value to the team.
             </p>
             <p className="mt-3 font-mono text-xs text-muted">
-              📍 {SITE.location} · Open to Remote, Hybrid &amp; On-Site
+              {SITE.location} · Open to Remote, Hybrid &amp; On-Site
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function InternshipCta() {
             <div className="flex flex-wrap gap-2.5">
               <ButtonLink href="/cv" variant="filled">
                 <FileText size={14} />
-                View CV / Résumé
+                View CV (EN / ES)
               </ButtonLink>
               <button
                 type="button"
@@ -71,7 +71,7 @@ export function InternshipCta() {
                 GitHub
               </ButtonLink>
               <ButtonLink href="/contact" variant="outline">
-                Contact Form <ArrowUpRight size={14} aria-hidden />
+                Contact Details <ArrowUpRight size={14} aria-hidden />
               </ButtonLink>
             </div>
           </div>

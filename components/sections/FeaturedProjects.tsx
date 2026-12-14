@@ -16,10 +16,11 @@ import { Reveal } from "@/components/ui/Reveal";
 
 async function enrichProject(project: Project) {
   const localImage = project.images.local?.[0] ?? null;
+  const owner = project.owner ?? SITE.githubUsername;
   const [liveData, readmeImage] = await Promise.all([
-    getRepoData(SITE.githubUsername, project.slug),
+    getRepoData(owner, project.slug),
     !localImage && project.images.useReadme
-      ? getRepoReadmeImage(SITE.githubUsername, project.slug)
+      ? getRepoReadmeImage(owner, project.slug)
       : Promise.resolve(null),
   ]);
 
@@ -37,15 +38,18 @@ export async function FeaturedProjects() {
   );
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-20 pt-8 sm:pb-28">
+    <section
+      id="selected-projects"
+      className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-20 pt-8 sm:pb-28"
+    >
       <Reveal>
         <div className="flex flex-col gap-4 border-t border-line/25 pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               Selected projects
             </p>
-            <h2 className="mt-3 max-w-xl font-display text-[clamp(2.3rem,5vw,4rem)] font-medium leading-[1.02] text-paper">
-              Software built around real constraints.
+            <h2 className="mt-3 max-w-2xl font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-medium leading-[1.05] text-paper">
+              Selected Full-Stack, Frontend &amp; FinTech Projects.
             </h2>
           </div>
           <Link

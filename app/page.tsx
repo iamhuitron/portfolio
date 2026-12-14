@@ -3,20 +3,23 @@ import { AboutPreview } from "@/components/sections/AboutPreview";
 import { Hero } from "@/components/sections/Hero";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { InternshipCta } from "@/components/sections/InternshipCta";
-import { SITE } from "@/data/site";
+
+const HOME_TITLE = "Miguel Delgado — Full-Stack & Frontend Software Engineer";
+const HOME_DESCRIPTION =
+  "Miguel Delgado — Full-Stack & Frontend Engineer (Next.js, TypeScript, Python) & Google Student Ambassador building FinTech and data-driven web apps.";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} — Portfolio`,
-  description:
-    "Portfolio of Miguel Delgado, a software developer and UNAM Informatics student building web, mobile, automation, data, and FinTech products.",
+  title: {
+    absolute: HOME_TITLE,
+  },
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     url: "/",
-    title: `${SITE.name} — Portfolio`,
-    description:
-      "Software developer and UNAM Informatics student building practical web, mobile, automation, data, and FinTech products.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
 };
 

@@ -1,17 +1,17 @@
 import { PROJECTS } from "@/data/projects";
 import { getRepoData, getRepoReadmeImage } from "@/lib/github";
 import { SITE } from "@/data/site";
-import { ProjectRow } from "@/components/ui/ProjectRow";
-import { Reveal } from "@/components/ui/Reveal";
+import { ProjectsFilterList } from "@/components/sections/ProjectsFilterList";
 
 export default async function ProjectsPage() {
   const enriched = await Promise.all(
     PROJECTS.map(async (project) => {
       const localImage = project.images.local?.[0] ?? null;
+      const owner = project.owner ?? SITE.githubUsername;
       const [liveData, readmeImage] = await Promise.all([
-        getRepoData(SITE.githubUsername, project.slug),
+        getRepoData(owner, project.slug),
         !localImage && project.images.useReadme
-          ? getRepoReadmeImage(SITE.githubUsername, project.slug)
+          ? getRepoReadmeImage(owner, project.slug)
           : Promise.resolve(null),
       ]);
       return { project, liveData, image: localImage ?? readmeImage };
@@ -28,19 +28,11 @@ export default async function ProjectsPage() {
           Projects
         </h1>
         <p className="mt-5 text-lg text-muted">
-          A selection of software products, experiments, and systems work. Each
-          one is presented as Problem, Solution, and Technical Highlights, with
-          repository activity pulled live from GitHub.
+          Selected software products, FinTech/fiscal tools, and data pipelines. Each project is documented as Problem, Technical Decisions, and Outcome, with live repository metadata from GitHub.
         </p>
       </header>
 
-      <div className="mt-12 divide-y divide-line/20">
-        {enriched.map(({ project, liveData, image }, i) => (
-          <Reveal key={project.slug} delay={Math.min(i * 0.05, 0.3)}>
-            <ProjectRow project={project} liveData={liveData} image={image} />
-          </Reveal>
-        ))}
-      </div>
+      <ProjectsFilterList items={enriched} />
     </div>
   );
 }

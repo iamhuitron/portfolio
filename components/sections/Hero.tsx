@@ -1,147 +1,91 @@
-"use client";
-
-import { useState } from "react";
-import { motion } from "motion/react";
-import { FileText, Mail, Check, Terminal } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, FileText } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { HeroCopyEmail } from "@/components/ui/HeroCopyEmail";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { SITE, CORE_STACK } from "@/data/site";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-function fadeUp(delay: number) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease: EASE },
-  };
-}
-
 export function Hero() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-
-  async function handleCopyEmail() {
-    try {
-      await navigator.clipboard.writeText(SITE.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      // fallback
-    }
-  }
-
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pt-24">
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 0.9, ease: EASE }}
-        style={{ transformOrigin: "left" }}
-        className="mb-10 h-px w-full bg-line/40"
-      />
+    <section className="mx-auto max-w-6xl px-6 pb-16 pt-14 sm:pt-20">
+      <div className="mb-8 h-px w-full bg-line/40" />
 
-      <motion.div {...fadeUp(0.1)} className="mb-7 flex flex-wrap items-center gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs uppercase tracking-widest text-accent">
-          Software &amp; Data Engineer · Co-Founder @ XAOL Studio · UNAM
+          {SITE.fullName} · Google Student Ambassador 2026 · UNAM Informatics
         </p>
-        <div className="inline-flex items-center gap-2 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs uppercase tracking-widest text-emerald-400">
+        <div className="inline-flex items-center gap-2 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           {SITE.statusLabel}
         </div>
-      </motion.div>
+      </div>
 
-      <motion.h1
-        {...fadeUp(0.2)}
-        className="font-display font-display-lg text-[clamp(2.75rem,8.5vw,6.5rem)] font-medium leading-[0.95] text-paper"
-      >
-        {SITE.fullName}
-      </motion.h1>
+      <h1 className="max-w-5xl font-display font-display-lg text-[clamp(2.25rem,5.4vw,4.35rem)] font-medium leading-[1.03] text-paper">
+        Full-Stack &amp; Frontend Engineer building reliable web, FinTech, and data products.
+      </h1>
 
-      <motion.p
-        {...fadeUp(0.35)}
-        className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl"
-      >
-        I build production-grade software end to end: cross-platform mobile apps with{" "}
-        <strong className="text-paper">React Native &amp; Expo</strong>, performant web platforms with{" "}
-        <strong className="text-paper">Next.js &amp; TypeScript</strong>, and algorithmic data tools with{" "}
-        <strong className="text-paper">Python</strong>. Backed by public accounting and municipal audit experience, I write code that handles business logic, edge cases, and data integrity with extreme care.
-      </motion.p>
+      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">
+        I engineer <strong className="text-paper">Next.js &amp; TypeScript</strong> interfaces,{" "}
+        <strong className="text-paper">React Native</strong> mobile apps, and{" "}
+        <strong className="text-paper">Python</strong> data pipelines backed by municipal public accounting experience—focused on performance, strict business logic, and zero data drift.
+      </p>
 
-      {/* Recruiter Quick-Action Bar */}
-      <motion.div {...fadeUp(0.42)} className="mt-8 flex flex-wrap items-center gap-3">
-        <ButtonLink href="/cv" variant="filled" className="font-semibold shadow-sm">
-          <FileText size={14} />
-          View CV / Résumé
+      {/* Primary Action Hierarchy + Discrete Secondary Links */}
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <ButtonLink href="#selected-projects" variant="filled" className="font-semibold shadow-sm">
+          View Selected Work
+          <ArrowDownRight size={14} aria-hidden />
         </ButtonLink>
 
-        <button
-          type="button"
-          onClick={handleCopyEmail}
-          className="inline-flex items-center gap-2 rounded-sm border border-line/50 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-all duration-300 hover:border-accent hover:text-accent"
-          aria-label="Copy email address"
-        >
-          {copiedEmail ? (
-            <Check size={14} className="text-emerald-400" />
-          ) : (
-            <Mail size={14} />
-          )}
-          {copiedEmail ? "Email copied!" : "Copy email"}
-        </button>
-
-        <ButtonLink href={SITE.linkedin} external variant="outline">
-          <LinkedinIcon size={14} />
-          LinkedIn
+        <ButtonLink href="/cv" variant="outline">
+          <FileText size={14} aria-hidden />
+          View CV (EN / ES)
         </ButtonLink>
 
-        <ButtonLink href={SITE.github} external variant="outline">
-          <GithubIcon size={14} />
-          GitHub
-        </ButtonLink>
+        <HeroCopyEmail />
 
-        <ButtonLink href="/projects" variant="outline">
-          All projects
-        </ButtonLink>
-      </motion.div>
-
-      {/* Core Engineering Stack & ATS Keyword Snapshot */}
-      <motion.div
-        {...fadeUp(0.5)}
-        className="mt-12 rounded-sm border border-line/35 bg-ink-soft/40 p-5 sm:p-6"
-      >
-        <div className="flex flex-col gap-3 border-b border-line/25 pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
-            <Terminal size={13} />
-            Core Engineering Stack (ATS Snapshot)
-          </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-muted">
-            <span>🎓 UNAM FES Cuautitlán</span>
-            <span aria-hidden>·</span>
-            <span>📍 {SITE.location}</span>
-            <span aria-hidden>·</span>
-            <span>🌐 English (B2)</span>
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {CORE_STACK.map((tech) => (
-            <span
-              key={tech.name}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-line/35 bg-ink/60 px-3 py-1 font-mono text-xs text-paper/90 transition-colors hover:border-accent hover:text-accent"
-            >
-              <span className="text-[10px] text-muted">{tech.category}:</span>
-              <span className="font-medium">{tech.name}</span>
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-4 flex items-start gap-2 rounded-sm bg-accent/5 border border-accent/20 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
-          <span className="font-mono text-accent">Differentiator:</span>
-          <span>
-            Hybrid profile combining <strong className="text-paper">UNAM Informatics</strong> with <strong className="text-paper">public accounting &amp; fiscal audit</strong> background. Strong grasp of financial reconciliation, data consistency, and production constraints.
+        <div className="flex items-center gap-4 pl-1 font-mono text-xs uppercase tracking-widest text-muted sm:pl-2">
+          <Link
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+          >
+            <GithubIcon size={14} />
+            GitHub
+          </Link>
+          <span aria-hidden className="text-line">
+            ·
           </span>
+          <Link
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+          >
+            <LinkedinIcon size={14} />
+            LinkedIn
+          </Link>
         </div>
-      </motion.div>
+      </div>
+
+      {/* Compact Stack Strip */}
+      <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line/25 pt-6">
+        <span className="mr-1 font-mono text-[11px] uppercase tracking-widest text-accent">
+          Core Stack:
+        </span>
+        {CORE_STACK.map((tech) => (
+          <span
+            key={tech.name}
+            className="rounded-sm border border-line/35 bg-ink-soft/60 px-2.5 py-1 font-mono text-[11px] text-paper/90"
+          >
+            {tech.name}
+          </span>
+        ))}
+        <span className="ml-auto font-mono text-[11px] text-muted">
+          {SITE.location} · English (B2)
+        </span>
+      </div>
     </section>
   );
 }
-

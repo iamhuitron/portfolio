@@ -78,7 +78,6 @@ export function ProjectRow({ project, liveData, image }: ProjectRowProps) {
         target="_blank"
         rel="noopener noreferrer"
         className="block sm:mt-1"
-        aria-label={`${linkLabel}: ${project.title}`}
         tabIndex={-1}
         aria-hidden="true"
       >
