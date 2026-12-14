@@ -307,7 +307,7 @@ export default function CvPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16 print:max-w-none print:p-0 print:text-black">
+    <div className="mx-auto max-w-4xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-10 print:max-w-none print:p-0 print:text-black">
       {/* Top Action Bar (Hidden when printing) */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line/25 pb-6 print:hidden">
         <Link
@@ -410,7 +410,7 @@ export default function CvPage() {
             </span>
             <a
               href={`mailto:${SITE.email}`}
-              className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-accent print:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              className="inline-flex items-center gap-1.5 break-all rounded-sm transition-colors hover:text-accent print:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <Mail size={13} className="text-accent print:text-neutral-600" />
               {SITE.email}

@@ -7,7 +7,7 @@ import { SITE } from "@/data/site";
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12">
       <p className="font-mono text-xs uppercase tracking-widest text-muted">Contact</p>
       <h1 className="font-display font-display-lg mt-3 text-[clamp(2.5rem,7vw,4.5rem)] font-medium leading-[0.98] text-paper">
         Let&apos;s build
@@ -25,12 +25,12 @@ export default function ContactPage() {
 
       <Reveal delay={0.1} className="mt-12 space-y-3">
         {SITE.email ? (
-          <div className="flex items-center justify-between gap-4 rounded-sm border border-line/40 px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line/40 px-4 py-3.5 sm:px-5 sm:py-4">
             <Link
               href={`mailto:${SITE.email}`}
-              className="flex items-center gap-3 text-paper transition-colors duration-300 hover:text-accent"
+              className="flex min-w-0 items-center gap-3 break-all text-sm text-paper transition-colors duration-300 hover:text-accent sm:text-base"
             >
-              <Mail size={16} aria-hidden />
+              <Mail size={16} className="shrink-0" aria-hidden />
               {SITE.email}
             </Link>
             <CopyButton value={SITE.email} />

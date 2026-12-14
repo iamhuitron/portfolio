@@ -40,7 +40,7 @@ export async function FeaturedProjects() {
   return (
     <section
       id="selected-projects"
-      className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-20 pt-8 sm:pb-28"
+      className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6"
     >
       <Reveal>
         <div className="flex flex-col gap-4 border-t border-line/25 pt-8 sm:flex-row sm:items-end sm:justify-between">
@@ -80,7 +80,7 @@ export async function FeaturedProjects() {
                 project={featured.project}
                 image={featured.image}
                 featured
-                className="rounded-none border-0 border-r border-line/35 md:h-full md:aspect-auto md:rounded-none"
+                className="rounded-none border-0 border-b border-line/35 md:h-full md:aspect-auto md:border-b-0 md:border-r md:rounded-none"
               />
             </Link>
 
@@ -149,7 +149,7 @@ export async function FeaturedProjects() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2">
+        <div className="mt-8 grid gap-x-8 gap-y-8 sm:gap-y-12 md:grid-cols-2">
           {supporting.map(({ project, liveData, image }, i) => (
             <Reveal key={project.slug} delay={Math.min(i * 0.06, 0.24)}>
               <ProductCard project={project} liveData={liveData} image={image} />

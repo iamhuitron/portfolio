@@ -19,7 +19,7 @@ export default async function ProjectsPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12">
       <header className="max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-widest text-muted">
           {String(PROJECTS.length).padStart(2, "0")} builds

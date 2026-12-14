@@ -5,7 +5,7 @@ import { SITE } from "@/data/site";
 
 export function AboutPreview() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <Reveal>
         <div className="grid gap-8 border-t border-line/25 pt-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
