@@ -9,10 +9,13 @@ import {
   Mail,
   Phone,
   MapPin,
+  ExternalLink,
+  Globe,
   GraduationCap,
   Briefcase,
   Code2,
   FolderGit2,
+  Languages,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { SITE } from "@/data/site";
@@ -20,10 +23,16 @@ import { cn } from "@/lib/utils";
 
 type CvLang = "en" | "es";
 
+interface CvProjectLink {
+  label: string;
+  href: string;
+}
+
 interface CvProject {
   title: string;
   meta: string;
   stack: string;
+  links: CvProjectLink[];
   bullets: string[];
 }
 
@@ -32,6 +41,7 @@ interface CvExperience {
   period: string;
   org: string;
   bullets: string[];
+  highlight?: boolean;
 }
 
 interface CvContent {
@@ -45,14 +55,16 @@ interface CvContent {
   availabilityBadge: string;
   summaryTitle: string;
   summary: string;
-  projectsTitle: string;
-  projects: CvProject[];
-  experienceTitle: string;
-  experiences: CvExperience[];
   educationTitle: string;
-  education: { title: string; subtitle: string; period: string; highlight?: boolean }[];
+  education: { title: string; subtitle: string; period: string }[];
   skillsTitle: string;
   skills: { label: string; value: string }[];
+  experienceTitle: string;
+  experiences: CvExperience[];
+  projectsTitle: string;
+  projects: CvProject[];
+  languagesTitle: string;
+  languages: string;
 }
 
 const CV_COPY: Record<CvLang, CvContent> = {
@@ -63,117 +75,136 @@ const CV_COPY: Record<CvLang, CvContent> = {
     pdfHref: "/cv/CV_Ian_Miguel_Delgado_EN.pdf",
     pdfFilename: "CV_Ian_Miguel_Delgado_EN.pdf",
     headline:
-      "Full-Stack & Frontend Software Engineer · UNAM Informatics · Google Student Ambassador 2026",
+      "Junior Software Developer / SWE Intern · UNAM Informatics · Google Student Ambassador 2026",
     gsaBadge: "Google Student Ambassador 2026",
     availabilityBadge: "Open to Internships / Junior Roles",
     summaryTitle: "Professional Summary",
     summary:
-      "UNAM Informatics student and Full-Stack / Frontend Software Engineer building web applications in Next.js, TypeScript, and React, offline-first mobile apps in React Native & Expo, and analytical data pipelines in Python (DuckDB, Apache Arrow, Parquet). Selected as a Google Student Ambassador (2026) and backed by hands-on municipal public accounting experience, bringing strict business-rule modeling and data-integrity rigor to software delivery.",
-    projectsTitle: "Selected Technical Projects",
-    projects: [
-      {
-        title: "UniSched Optimizer — Algorithmic Schedule Solver",
-        meta: "2025–2026 · Next.js · TypeScript · Algorithms",
-        stack: "Next.js · React · TypeScript · Backtracking · pdf.js · Tesseract.js",
-        bullets: [
-          "Engineered a client-side backtracking constraint solver in TypeScript to resolve conflict-free university schedules from multi-group course catalogs.",
-          "Integrated browser-native PDF parsing (pdf.js) and OCR fallback (Tesseract.js), eliminating server latency and keeping student catalog data 100% local.",
-        ],
-      },
-      {
-        title: "CFDI Sentinel — In-Browser Fiscal Auditor (SAT CFDI 4.0)",
-        meta: "2026 · Next.js · Web Workers · FinTech",
-        stack: "Next.js · TypeScript · Web Workers · Fast-XML · SheetJS · Vitest",
-        bullets: [
-          "Architected a zero-upload client-side auditor offloading ZIP decompression and XML parsing to Web Workers to preserve UI responsiveness during batch checks.",
-          "Implemented in-memory Set lookups against SAT Article 69-B (EFOS) lists, Anexo 20 tax formula checks, and multi-tab Excel (.xlsx) reconciliation exports.",
-        ],
-      },
-      {
-        title: "Flowday — Offline-First Cross-Platform Productivity App",
-        meta: "2025 · React Native · Expo SDK 52 · CI/CD",
-        stack: "React Native · Expo SDK 52 · Zustand · MMKV · NativeWind · GitHub Actions",
-        bullets: [
-          "Built an offline-first mobile app on React Native New Architecture with synchronous MMKV + Zustand state persistence for instant startup without connectivity.",
-          "Configured an automated GitHub Actions CI/CD workflow to compile and sign Android APK release artifacts on tagged commits.",
-        ],
-      },
-      {
-        title: "SAT Data Pipeline — Fiscal XML Lakehouse",
-        meta: "2026 · Python · DuckDB · Apache Arrow · Parquet",
-        stack: "Python · DuckDB · PyArrow · Parquet · lxml · pytest",
-        bullets: [
-          "Designed a constant-memory streaming XML ETL pipeline generating zero-copy PyArrow batches and Hive-partitioned Parquet datasets queryable locally via DuckDB.",
-        ],
-      },
-    ],
-    experienceTitle: "Work Experience",
-    experiences: [
-      {
-        role: "Co-Founder & Software Developer",
-        period: "2026 – Present",
-        org: "XAOL Software Studio",
-        bullets: [
-          "Architect full-stack Next.js/TypeScript web applications and deterministic retail/fiscal domain modules (PyME Manager Core with PostgreSQL/SQLite integer-cent math).",
-        ],
-      },
-      {
-        role: "Accounting & Administrative Assistant",
-        period: "Apr 2025 – Nov 2025",
-        org: "Municipal Government of Zumpango — Estado de México",
-        bullets: [
-          "Managed general ledger entries, accounts payable/receivable, municipal bank reconciliations, and fiscal compliance records using Aspel and Microsoft Excel.",
-          "Collaborated on municipal financial audits, strengthening domain knowledge later applied in FinTech and reconciliation software.",
-        ],
-      },
-    ],
-    educationTitle: "Education & Leadership",
+      "4th-semester B.S. in Informatics student at UNAM (FES Cuautitlán) (9.16/10 GPA, expected graduation 2030) and Google Student Ambassador 2026. Focused on software engineering with a solid foundation in C, Java (OOP), and Python, web applications in TypeScript, Next.js, and PHP, relational databases (SQLite, MySQL, PostgreSQL), and analytical pipelines (DuckDB, PyArrow, Parquet). Backed by municipal accounting experience, bringing business-rule rigor, data integrity, and automated testing.",
+    educationTitle: "Education",
     education: [
       {
-        title: "Google Student Ambassador 2026",
-        subtitle: "Google Developer Ecosystem — UNAM FES Cuautitlán",
-        period: "2026 – Present",
-        highlight: true,
-      },
-      {
-        title: "B.S. in Informatics (Licenciatura en Informática)",
-        subtitle: "Facultad de Estudios Superiores Cuautitlán, UNAM",
+        title: "B.S. in Informatics (4th Semester) | GPA: 9.16/10 | Expected Graduation: 2030",
+        subtitle: "National Autonomous University of Mexico (UNAM) — FES Cuautitlán",
         period: "Aug 2025 – Present",
       },
       {
-        title: "Technical Degree in Fiscal-Accounting Computing",
+        title: "Technical Degree in Fiscal & Accounting Computing | Accounting Software Certification (May 2025)",
         subtitle: "Universidad Bancaria de México (UBAM)",
         period: "Jun 2022 – Jun 2025",
-      },
-      {
-        title: "Technical Assistant in Accounting Administration",
-        subtitle: "E.S.T.I.C. No. 039",
-        period: "Aug 2019 – Aug 2022",
       },
     ],
     skillsTitle: "Technical Skills",
     skills: [
       {
+        label: "Languages",
+        value: "C, Java (OOP), Python, TypeScript, JavaScript (ES6+), SQL, PHP, HTML5/CSS3",
+      },
+      {
         label: "Frontend & Mobile",
-        value:
-          "TypeScript, JavaScript, Next.js, React, React Native, Expo (SDK 52), Tailwind CSS, Zustand, MMKV",
+        value: "Next.js, React, React Native, Expo (SDK 52), Tailwind CSS, Zustand, MMKV, Responsive Design",
       },
       {
-        label: "Backend, Data & Systems",
-        value:
-          "Python, SQL, DuckDB (OLAP), Apache Arrow (PyArrow), Parquet, PostgreSQL, SQLite, Go, Java (OOP), PHP",
+        label: "Backend & Data",
+        value: "REST APIs, PHP 8 (PDO), SQLite, MySQL, PostgreSQL, DuckDB, Apache Arrow (PyArrow), Parquet, ETL",
       },
       {
-        label: "Engineering & Workflows",
-        value:
-          "Git / GitHub, GitHub Actions (CI/CD), Web Workers, Vitest, pytest, ReportLab",
-      },
-      {
-        label: "Domain & Languages",
-        value:
-          "Fiscal compliance & ledger reconciliation (Aspel, Excel, Anexo 20 SAT) · Spanish (Native), English (B2)",
+        label: "Engineering, Testing & AI",
+        value: "Git / GitHub, GitHub Actions (CI/CD), Vitest, pytest, unittest, Web Workers, Linux/Bash, Google Gemini",
       },
     ],
+    experienceTitle: "Experience & Leadership",
+    experiences: [
+      {
+        role: "Google Student Ambassador 2026",
+        period: "Sep 2026 – Dec 2026",
+        org: "Google / Amplifica · UNAM FES Cuautitlán",
+        highlight: true,
+        bullets: [
+          "Completed the 16-week program executing applied-AI challenges with Google Gemini (Prompt Engineering via P-T-C-F and PARTS frameworks, Gemini Canvas, Deep Research, and analytical workflows).",
+          "Analyzed and clustered community datasets into actionable insights, applying modular design and Lean MVP validation.",
+          "Published technical educational content on LinkedIn and Instagram promoting verifiable Generative AI adoption for students.",
+        ],
+      },
+      {
+        role: "Accounting & Administrative Assistant",
+        period: "Apr 2025 – Nov 2025",
+        org: "Municipal Government of Zumpango",
+        bullets: [
+          "Managed ledger entries, accounts payable/receivable, and fiscal reconciliations in Aspel and Microsoft Excel with numerical integrity.",
+          "Supported internal financial audit reviews and taxpayer administrative inquiries under municipal compliance procedures.",
+        ],
+      },
+    ],
+    projectsTitle: "Technical Projects",
+    projects: [
+      {
+        title: "CFDI Sentinel & CFDI SAT Engine — CFDI 4.0 Fiscal Auditor & EFOS Detection",
+        meta: "Sep – Nov 2026",
+        stack: "Python · TypeScript · Next.js · Web Workers · Vitest · unittest · GitHub Actions",
+        links: [
+          { label: "xaol-website.vercel.app/demo/sat-sentinel.html", href: "https://xaol-website.vercel.app/demo/sat-sentinel.html" },
+          { label: "cfdi-sentinel", href: "https://github.com/iamhuitron/cfdi-sentinel" },
+          { label: "cfdi-sat-engine", href: "https://github.com/iamhuitron/cfdi-sat-engine" },
+        ],
+        bullets: [
+          "Built a zero-dependency Python CLI engine and a 100% client-side Next.js/TypeScript web auditor offloading ZIP decompression and XML parsing to Web Workers to preserve UI responsiveness.",
+          "Implemented exact Decimal Anexo 20 tax verification, O(1) lookup against SAT Art. 69-B (EFOS) blacklists, multi-sheet Excel (.xlsx) export, and unit test suites (18 Vitest, 7 unittest) with GitHub Actions CI.",
+        ],
+      },
+      {
+        title: "UniSched Optimizer — Algorithmic Schedule Solver",
+        meta: "2025 – 2026",
+        stack: "Next.js · TypeScript · pdf.js · Tesseract.js",
+        links: [
+          { label: "uni-sched-optimizer.vercel.app", href: "https://uni-sched-optimizer.vercel.app" },
+          { label: "github.com/iamhuitron/UniSched-Optimizer", href: "https://github.com/iamhuitron/UniSched-Optimizer" },
+        ],
+        bullets: [
+          "Engineered a client-side backtracking constraint solver with early pruning in TypeScript to build clash-free university schedules.",
+          "Integrated browser-native PDF parsing (pdf.js) and OCR fallback (Tesseract.js), running 100% locally with zero server latency or hosting cost.",
+        ],
+      },
+      {
+        title: "MJ CAFE — Full-Stack Pre-Order Platform, REST API & KDS Terminal",
+        meta: "Nov 2026",
+        stack: "PHP 8 (PDO) · SQLite 3 / MySQL (3FN) · JavaScript · Vercel",
+        links: [
+          { label: "mj-cafe.vercel.app", href: "https://mj-cafe.vercel.app" },
+        ],
+        bullets: [
+          "Designed a 3rd Normal Form (3NF) relational schema (SQLite 3 / MySQL) and a PHP 8 PDO REST API using prepared statements and ACID transactions for server-side price validation, order tracking folios, and loyalty stamps.",
+          "Implemented public storefront isolation and PIN-authenticated staff endpoints (/cocina KDS and /db), deployed on Vercel with resilient client-side fallback.",
+        ],
+      },
+      {
+        title: "SAT & Banxico Data Pipelines — ETL Data Engineering & Analytical SQL",
+        meta: "Oct 2026",
+        stack: "Python · DuckDB · PyArrow · Parquet · pytest",
+        links: [
+          { label: "github.com/iamhuitron/sat-data-pipeline", href: "https://github.com/iamhuitron/sat-data-pipeline" },
+          { label: "banxico-series-pipeline", href: "https://github.com/iamhuitron/banxico-series-pipeline" },
+        ],
+        bullets: [
+          "Engineered Python ETL pipelines ingesting CFDI XMLs and Banxico SIE series (FIX, TIIE 28d, UDIS, INPC) into zero-copy PyArrow batches and Hive-partitioned Parquet queried via DuckDB SQL, with econometric metrics (YoY inflation, Fisher real rate) and pytest tests.",
+        ],
+      },
+      {
+        title: "FlowDay — Offline-First Cross-Platform Mobile App",
+        meta: "2025 – 2026",
+        stack: "React Native · Expo · TypeScript · Zustand · MMKV · GitHub Actions",
+        links: [
+          { label: "flowday-rho.vercel.app", href: "https://flowday-rho.vercel.app" },
+          { label: "github.com/iamhuitron/Flowday", href: "https://github.com/iamhuitron/Flowday" },
+        ],
+        bullets: [
+          "Built an offline-first productivity app on React Native New Architecture with synchronous Zustand + MMKV persistence, activity heatmaps, JSON portability, and GitHub Actions CI/CD to compile and sign Android APKs.",
+        ],
+      },
+    ],
+    languagesTitle: "Languages",
+    languages:
+      "Spanish: Native · English: Intermediate B2 (technical documentation and async written collaboration).",
   },
   es: {
     backLabel: "Volver al portafolio",
@@ -182,117 +213,136 @@ const CV_COPY: Record<CvLang, CvContent> = {
     pdfHref: "/cv/CV_Ian_Miguel_Delgado_ES.pdf",
     pdfFilename: "CV_Ian_Miguel_Delgado_ES.pdf",
     headline:
-      "Ingeniero de Software Full-Stack y Frontend · Informática UNAM · Estudiante Embajador de Google 2026",
+      "Desarrollador de Software Junior / Practicante SWE · Informática UNAM · Google Student Ambassador 2026",
     gsaBadge: "Google Student Ambassador 2026",
     availabilityBadge: "Disponible para prácticas / Junior",
     summaryTitle: "Perfil Profesional",
     summary:
-      "Estudiante de la Licenciatura en Informática en la UNAM (FES Cuautitlán) e Ingeniero de Software Full-Stack y Frontend especializado en aplicaciones web con Next.js, TypeScript y React, aplicaciones móviles offline-first con React Native y Expo, y pipelines analíticos en Python (DuckDB, Apache Arrow, Parquet). Seleccionado como Estudiante Embajador de Google (2026) y respaldado por experiencia laboral real en contabilidad pública municipal, aplicando rigor en reglas de negocio e integridad de datos.",
-    projectsTitle: "Proyectos Técnicos Destacados",
-    projects: [
+      "Estudiante de 4.º semestre de Licenciatura en Informática en la UNAM (FES Cuautitlán) (promedio 9.16/10, graduación esperada 2030) y Google Student Ambassador 2026. Enfocado en desarrollo de software con base sólida en C, Java (POO) y Python, aplicaciones web con TypeScript, Next.js y PHP, bases relacionales (SQLite, MySQL, PostgreSQL) e ingeniería de datos (DuckDB, PyArrow, Parquet). Respaldado por experiencia contable en el sector público, aplicando rigor en integridad de datos y pruebas automatizadas.",
+    educationTitle: "Educación",
+    education: [
       {
-        title: "UniSched Optimizer — Planificador Algorítmico de Horarios",
-        meta: "2025–2026 · Next.js · TypeScript · Algoritmos",
-        stack: "Next.js · React · TypeScript · Backtracking · pdf.js · Tesseract.js",
-        bullets: [
-          "Implementé en TypeScript un motor de búsqueda por backtracking con poda temprana para construir combinaciones de horarios universitarios sin traslapes.",
-          "Integré lectura local de PDFs (pdf.js) y OCR en navegador (Tesseract.js), operando 100% en el dispositivo sin latencia ni costos de servidor.",
-        ],
+        title: "Licenciatura en Informática (4.º semestre) | Promedio: 9.16/10 | Graduación esperada: 2030",
+        subtitle: "Universidad Nacional Autónoma de México (UNAM) — FES Cuautitlán",
+        period: "Ago 2025 – Actualidad",
       },
       {
-        title: "CFDI Sentinel — Auditor Fiscal In-Browser (SAT CFDI 4.0)",
-        meta: "2026 · Next.js · Web Workers · FinTech",
-        stack: "Next.js · TypeScript · Web Workers · Fast-XML · SheetJS · Vitest",
-        bullets: [
-          "Arquitecté un auditor web 100% client-side delegando la descompresión ZIP y parseo XML a Web Workers para mantener fluidez en pantalla ante lotes masivos.",
-          "Implementé cruces en memoria contra listas negras del SAT (Art. 69-B EFOS), validaciones de Anexo 20 y exportación multi-hoja a Excel (.xlsx).",
-        ],
-      },
-      {
-        title: "Flowday — App Móvil Offline-First de Productividad",
-        meta: "2025 · React Native · Expo SDK 52 · CI/CD",
-        stack: "React Native · Expo SDK 52 · Zustand · MMKV · NativeWind · GitHub Actions",
-        bullets: [
-          "Desarrollé una app multiplataforma bajo la Nueva Arquitectura de React Native usando MMKV + Zustand para persistencia síncrona instantánea sin conexión.",
-          "Configuré un pipeline automatizado en GitHub Actions para compilar y firmar artefactos APK de Android en cada lanzamiento.",
-        ],
-      },
-      {
-        title: "SAT Data Pipeline — Lakehouse Fiscal XML",
-        meta: "2026 · Python · DuckDB · Apache Arrow · Parquet",
-        stack: "Python · DuckDB · PyArrow · Parquet · lxml · pytest",
-        bullets: [
-          "Diseñé un pipeline ETL en streaming de memoria constante generando lotes zero-copy con PyArrow en Parquet particionado y consultas OLAP en DuckDB.",
-        ],
+        title: "Técnico en Computación Fiscal Contable | Certificación en Software Contable (May 2025)",
+        subtitle: "Universidad Bancaria de México (UBAM)",
+        period: "Jun 2022 – Jun 2025",
       },
     ],
-    experienceTitle: "Experiencia Laboral",
+    skillsTitle: "Habilidades Técnicas",
+    skills: [
+      {
+        label: "Lenguajes",
+        value: "C, Java (POO), Python, TypeScript, JavaScript (ES6+), SQL, PHP, HTML5/CSS3",
+      },
+      {
+        label: "Frontend y Móvil",
+        value: "Next.js, React, React Native, Expo (SDK 52), Tailwind CSS, Zustand, MMKV, Diseño Responsivo",
+      },
+      {
+        label: "Backend y Datos",
+        value: "APIs REST, PHP 8 (PDO), SQLite, MySQL, PostgreSQL, DuckDB, Apache Arrow (PyArrow), Parquet, ETL",
+      },
+      {
+        label: "Ingeniería, Pruebas e IA",
+        value: "Git / GitHub, GitHub Actions (CI/CD), Vitest, pytest, unittest, Web Workers, Linux/Bash, Google Gemini",
+      },
+    ],
+    experienceTitle: "Experiencia y Liderazgo",
     experiences: [
       {
-        role: "Co-Fundador y Desarrollador de Software",
-        period: "2026 – Actualidad",
-        org: "XAOL Software Studio",
+        role: "Google Student Ambassador 2026",
+        period: "Sep 2026 – Dic 2026",
+        org: "Google / Amplifica · UNAM FES Cuautitlán",
+        highlight: true,
         bullets: [
-          "Diseño y desarrollo de aplicaciones web Full-Stack en Next.js/TypeScript y núcleos transaccionales deterministas (PyME Manager Core en PostgreSQL/SQLite con aritmética exacta en centavos).",
+          "Completé el programa de 16 semanas ejecutando retos de IA aplicada con Google Gemini (Prompt Engineering con marcos P-T-C-F y PARTS, Gemini Canvas, Deep Research y flujos analíticos).",
+          "Analicé y agrupé datos comunitarios en hallazgos accionables, aplicando diseño modular de software y validación Lean MVP.",
+          "Publiqué contenido técnico educativo en LinkedIn e Instagram impulsando la adopción crítica de IA Generativa en estudiantes.",
         ],
       },
       {
         role: "Auxiliar Contable y Administrativo",
-        period: "Abril 2025 – Noviembre 2025",
-        org: "Palacio Municipal de Zumpango — Estado de México",
+        period: "Abr 2025 – Nov 2025",
+        org: "Palacio Municipal de Zumpango",
         bullets: [
-          "Control de libros contables, cuentas por cobrar/pagar, conciliaciones bancarias municipales y validación fiscal utilizando paquetería Aspel y Microsoft Excel.",
-          "Participación en auditorías financieras municipales, base de dominio que impulsó el desarrollo de software fiscal como CFDI Sentinel y Statix.",
+          "Gestioné registros contables, cuentas por cobrar/pagar y conciliaciones en Aspel y Microsoft Excel con rigor de integridad numérica.",
+          "Apoyé en revisiones de auditoría financiera interna y atención administrativa a contribuyentes bajo normatividad municipal.",
         ],
       },
     ],
-    educationTitle: "Educación y Distinciones",
-    education: [
+    projectsTitle: "Proyectos Técnicos",
+    projects: [
       {
-        title: "Estudiante Embajador de Google 2026 (Google Student Ambassador)",
-        subtitle: "Ecosistema de Desarrolladores Google — UNAM FES Cuautitlán",
-        period: "2026 – Actualidad",
-        highlight: true,
+        title: "CFDI Sentinel y CFDI SAT Engine — Auditoría Fiscal CFDI 4.0 y Detección EFOS",
+        meta: "Sep – Nov 2026",
+        stack: "Python · TypeScript · Next.js · Web Workers · Vitest · unittest · GitHub Actions",
+        links: [
+          { label: "xaol-website.vercel.app/demo/sat-sentinel.html", href: "https://xaol-website.vercel.app/demo/sat-sentinel.html" },
+          { label: "cfdi-sentinel", href: "https://github.com/iamhuitron/cfdi-sentinel" },
+          { label: "cfdi-sat-engine", href: "https://github.com/iamhuitron/cfdi-sat-engine" },
+        ],
+        bullets: [
+          "Construí un motor CLI en Python sin dependencias externas y un auditor web 100% en cliente (Next.js/TypeScript) usando Web Workers para descompresión ZIP y parseo XML concurrente sin bloquear la interfaz.",
+          "Implementé validación Anexo 20 con precisión Decimal, búsqueda O(1) en listas negras SAT Art. 69-B (EFOS), exportación Excel (.xlsx) y pruebas automatizadas (18 Vitest, 7 unittest) con GitHub Actions CI.",
+        ],
       },
       {
-        title: "Licenciatura en Informática (En curso)",
-        subtitle: "Facultad de Estudios Superiores Cuautitlán, UNAM",
-        period: "Agosto 2025 – Actualidad",
+        title: "UniSched Optimizer — Planificador Algorítmico de Horarios",
+        meta: "2025 – 2026",
+        stack: "Next.js · TypeScript · pdf.js · Tesseract.js",
+        links: [
+          { label: "uni-sched-optimizer.vercel.app", href: "https://uni-sched-optimizer.vercel.app" },
+          { label: "github.com/iamhuitron/UniSched-Optimizer", href: "https://github.com/iamhuitron/UniSched-Optimizer" },
+        ],
+        bullets: [
+          "Implementé en TypeScript un motor de búsqueda por backtracking con poda temprana para generar horarios universitarios libres de traslapes.",
+          "Integré lectura local de PDFs (pdf.js) y OCR en navegador (Tesseract.js), operando 100% en cliente sin latencia ni costo de servidor.",
+        ],
       },
       {
-        title: "Técnico en Computación Fiscal Contable",
-        subtitle: "Universidad Bancaria de México (UBAM)",
-        period: "Junio 2022 – Junio 2025",
+        title: "MJ CAFÉ — Plataforma Web Full-Stack, API REST y Terminal KDS",
+        meta: "Nov 2026",
+        stack: "PHP 8 (PDO) · SQLite 3 / MySQL (3FN) · JavaScript · Vercel",
+        links: [
+          { label: "mj-cafe.vercel.app", href: "https://mj-cafe.vercel.app" },
+        ],
+        bullets: [
+          "Diseñé un esquema relacional 3FN (SQLite 3 / MySQL) y una API REST en PHP 8 PDO con consultas preparadas y transacciones ACID para validar precios en servidor, folios de pedido y sellos de lealtad.",
+          "Implementé aislamiento de la tienda pública y acceso autenticado por PIN para endpoints operativos (/cocina KDS y /db), desplegado en Vercel con respaldo resiliente en cliente.",
+        ],
       },
       {
-        title: "Auxiliar Técnico en Administración Contable",
-        subtitle: "E.S.T.I.C. No. 039",
-        period: "Agosto 2019 – Agosto 2022",
+        title: "SAT y Banxico Data Pipelines — Ingeniería de Datos ETL y SQL Analítico",
+        meta: "Oct 2026",
+        stack: "Python · DuckDB · PyArrow · Parquet · pytest",
+        links: [
+          { label: "github.com/iamhuitron/sat-data-pipeline", href: "https://github.com/iamhuitron/sat-data-pipeline" },
+          { label: "banxico-series-pipeline", href: "https://github.com/iamhuitron/banxico-series-pipeline" },
+        ],
+        bullets: [
+          "Desarrollé pipelines ETL en Python para ingestar XMLs de CFDI y series Banxico SIE (FIX, TIIE 28d, UDIS, INPC) en PyArrow zero-copy y Parquet particionado consultable vía DuckDB SQL, con métricas econométricas (inflación, tasa real de Fisher) y pruebas pytest.",
+        ],
+      },
+      {
+        title: "FlowDay — App Móvil Multiplataforma Offline-First",
+        meta: "2025 – 2026",
+        stack: "React Native · Expo · TypeScript · Zustand · MMKV · GitHub Actions",
+        links: [
+          { label: "flowday-rho.vercel.app", href: "https://flowday-rho.vercel.app" },
+          { label: "github.com/iamhuitron/Flowday", href: "https://github.com/iamhuitron/Flowday" },
+        ],
+        bullets: [
+          "Desarrollé una app de productividad bajo la Nueva Arquitectura de React Native con persistencia síncrona offline-first (Zustand + MMKV), mapas de calor, portabilidad JSON y CI/CD en GitHub Actions para compilar y firmar APKs Android.",
+        ],
       },
     ],
-    skillsTitle: "Habilidades Técnicas y Competencias",
-    skills: [
-      {
-        label: "Frontend y Móvil",
-        value:
-          "TypeScript, JavaScript, Next.js, React, React Native, Expo (SDK 52), Tailwind CSS, Zustand, MMKV",
-      },
-      {
-        label: "Backend, Datos y Sistemas",
-        value:
-          "Python, SQL, DuckDB (OLAP), Apache Arrow (PyArrow), Parquet, PostgreSQL, SQLite, Go, Java (POO), PHP",
-      },
-      {
-        label: "Ingeniería y Flujos",
-        value:
-          "Git / GitHub, GitHub Actions (CI/CD), Web Workers, Vitest, pytest, ReportLab",
-      },
-      {
-        label: "Dominio e Idiomas",
-        value:
-          "Cumplimiento fiscal y conciliación contable (Aspel, Excel, Anexo 20 SAT) · Español (Nativo), Inglés (B2)",
-      },
-    ],
+    languagesTitle: "Idiomas",
+    languages:
+      "Español: Nativo · Inglés: Intermedio B2 (lectura de documentación técnica y comunicación escrita asíncrona).",
   },
 };
 
@@ -403,10 +453,14 @@ export default function CvPage() {
           </div>
 
           {/* Contact Bar */}
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted print:text-neutral-700">
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted print:text-neutral-700">
             <span className="inline-flex items-center gap-1.5">
               <MapPin size={13} className="text-accent print:text-neutral-600" />
               {SITE.location}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Phone size={13} className="text-accent print:text-neutral-600" />
+              {SITE.phone}
             </span>
             <a
               href={`mailto:${SITE.email}`}
@@ -415,10 +469,6 @@ export default function CvPage() {
               <Mail size={13} className="text-accent print:text-neutral-600" />
               {SITE.email}
             </a>
-            <span className="inline-flex items-center gap-1.5">
-              <Phone size={13} className="text-accent print:text-neutral-600" />
-              {SITE.phone}
-            </span>
             <a
               href={SITE.github}
               target="_blank"
@@ -435,7 +485,16 @@ export default function CvPage() {
               className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-accent print:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <LinkedinIcon size={13} />
-              LinkedIn
+              linkedin.com/in/iamhuitron
+            </a>
+            <a
+              href={SITE.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-accent print:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              <Globe size={13} className="text-accent print:text-neutral-600" />
+              iamhuitron.vercel.app
             </a>
           </div>
         </header>
@@ -451,7 +510,89 @@ export default function CvPage() {
           </p>
         </section>
 
-        {/* Selected Technical Projects */}
+        {/* Education */}
+        <section className="mt-6 border-b border-line/25 pb-6 print:border-neutral-300">
+          <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
+            <GraduationCap size={14} />
+            {copy.educationTitle}
+          </h2>
+
+          <div className="mt-3 space-y-3">
+            {copy.education.map((ed) => (
+              <div
+                key={ed.title}
+                className="flex flex-wrap items-baseline justify-between gap-2"
+              >
+                <div>
+                  <h3 className="text-sm font-semibold text-paper print:text-black">
+                    {ed.title}
+                  </h3>
+                  <p className="text-xs text-muted print:text-neutral-700">
+                    {ed.subtitle}
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-muted print:text-neutral-600">
+                  {ed.period}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Technical Skills */}
+        <section className="mt-6 border-b border-line/25 pb-6 print:border-neutral-300">
+          <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
+            <Code2 size={14} />
+            {copy.skillsTitle}
+          </h2>
+
+          <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2 print:grid-cols-1">
+            {copy.skills.map((s) => (
+              <div key={s.label}>
+                <p className="font-mono text-[11px] uppercase tracking-wide text-muted print:text-neutral-700">
+                  {s.label}
+                </p>
+                <p className="mt-1 text-paper/90 print:text-neutral-800">{s.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience & Leadership */}
+        <section className="mt-6 border-b border-line/25 pb-6 print:border-neutral-300">
+          <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
+            <Briefcase size={14} />
+            {copy.experienceTitle}
+          </h2>
+
+          <div className="mt-3 space-y-4">
+            {copy.experiences.map((exp) => (
+              <div key={exp.role}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-base font-semibold text-paper print:text-black">
+                    {exp.role}
+                  </h3>
+                  <span
+                    className={cn(
+                      "font-mono text-xs print:text-neutral-600",
+                      exp.highlight ? "font-semibold text-blue-400" : "text-muted",
+                    )}
+                  >
+                    {exp.period}
+                  </span>
+                </div>
+                <p className="text-xs text-muted print:text-neutral-700">{exp.org}</p>
+                <ul className="mt-2 list-inside list-disc space-y-1 text-xs leading-relaxed text-muted print:text-neutral-800">
+                  {exp.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Technical Projects */}
         <section className="mt-6 border-b border-line/25 pb-6 print:border-neutral-300">
           <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
             <FolderGit2 size={14} />
@@ -469,9 +610,21 @@ export default function CvPage() {
                     {proj.meta}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-xs text-accent print:text-neutral-700">
-                  {proj.stack}
-                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                  <span className="text-accent print:text-neutral-700">{proj.stack}</span>
+                  {proj.links.map((lk) => (
+                    <a
+                      key={lk.href}
+                      href={lk.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-blue-400 transition-colors hover:underline print:text-neutral-800"
+                    >
+                      <ExternalLink size={11} aria-hidden />
+                      {lk.label}
+                    </a>
+                  ))}
+                </div>
                 <ul className="mt-2 list-inside list-disc space-y-1 text-xs leading-relaxed text-muted print:text-neutral-800">
                   {proj.bullets.map((b) => (
                     <li key={b}>{b}</li>
@@ -482,89 +635,15 @@ export default function CvPage() {
           </div>
         </section>
 
-        {/* Work Experience */}
-        <section className="mt-6 border-b border-line/25 pb-6 print:border-neutral-300">
-          <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
-            <Briefcase size={14} />
-            {copy.experienceTitle}
-          </h2>
-
-          <div className="mt-3 space-y-4">
-            {copy.experiences.map((exp) => (
-              <div key={exp.role}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-base font-semibold text-paper print:text-black">
-                    {exp.role}
-                  </h3>
-                  <span className="font-mono text-xs text-muted print:text-neutral-600">
-                    {exp.period}
-                  </span>
-                </div>
-                <p className="text-xs text-muted print:text-neutral-700">{exp.org}</p>
-                <ul className="mt-2 list-inside list-disc space-y-1 text-xs leading-relaxed text-muted print:text-neutral-800">
-                  {exp.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Education & Leadership */}
-        <section className="mt-6 border-b border-line/25 pb-6 print:border-neutral-300">
-          <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
-            <GraduationCap size={14} />
-            {copy.educationTitle}
-          </h2>
-
-          <div className="mt-3 space-y-3">
-            {copy.education.map((ed) => (
-              <div
-                key={ed.title}
-                className={cn(
-                  "flex flex-wrap items-baseline justify-between gap-2",
-                  ed.highlight && "border-b border-line/15 pb-2",
-                )}
-              >
-                <div>
-                  <h3 className="text-sm font-semibold text-paper print:text-black">
-                    {ed.title}
-                  </h3>
-                  <p className="text-xs text-muted print:text-neutral-700">
-                    {ed.subtitle}
-                  </p>
-                </div>
-                <span
-                  className={cn(
-                    "font-mono text-xs print:text-neutral-600",
-                    ed.highlight ? "font-semibold text-blue-400" : "text-muted",
-                  )}
-                >
-                  {ed.period}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Technical Skills */}
+        {/* Languages */}
         <section className="mt-6">
           <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent print:text-neutral-800">
-            <Code2 size={14} />
-            {copy.skillsTitle}
+            <Languages size={14} />
+            {copy.languagesTitle}
           </h2>
-
-          <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2">
-            {copy.skills.map((s) => (
-              <div key={s.label}>
-                <p className="font-mono text-[11px] uppercase tracking-wide text-muted print:text-neutral-700">
-                  {s.label}
-                </p>
-                <p className="mt-1 text-paper/90 print:text-neutral-800">{s.value}</p>
-              </div>
-            ))}
-          </div>
+          <p className="mt-2 text-xs leading-relaxed text-paper/90 print:text-neutral-800">
+            {copy.languages}
+          </p>
         </section>
       </article>
     </div>

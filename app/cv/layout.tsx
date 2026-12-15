@@ -3,7 +3,7 @@ import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `CV / Résumé — ${SITE.fullName}`,
-  description: `Currículum Vitae de ${SITE.fullName}, desarrollador de software y estudiante de Informática en la UNAM. Especializado en React Native, TypeScript, Python y automatización.`,
+  description: `Bilingual ATS-ready CV for ${SITE.fullName} — UNAM Informatics student (9.16 GPA), Google Student Ambassador 2026, building software with C, Java, Python, TypeScript, Next.js, SQL, and DuckDB.`,
   alternates: {
     canonical: "/cv",
   },
