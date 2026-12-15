@@ -10,7 +10,7 @@ export const SITE = {
   githubUsername: "iamhuitron",
   role: "Full-Stack & Frontend Software Engineer",
   statusLabel: "Open to Software Engineering Internships & Junior Roles",
-  location: "Mexico",
+  location: "Mexico City Metropolitan Area",
   university: "UNAM — FES Cuautitlán",
   degree: "Licenciatura en Informática",
 

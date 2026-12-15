@@ -75,7 +75,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
     printLabel: "Print / Save PDF",
     pdfHref: "/cv/CV_Ian_Miguel_Delgado_EN.pdf",
     pdfFilename: "CV_Ian_Miguel_Delgado_EN.pdf",
-    location: "Mexico (Remote)",
+    location: "Mexico City Metropolitan Area (Remote)",
     headline:
       "Junior Software Developer / SWE Intern · UNAM Informatics · Google Student Ambassador 2026",
     gsaBadge: "Google Student Ambassador 2026",
@@ -214,7 +214,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
     printLabel: "Imprimir / Guardar PDF",
     pdfHref: "/cv/CV_Ian_Miguel_Delgado_ES.pdf",
     pdfFilename: "CV_Ian_Miguel_Delgado_ES.pdf",
-    location: "México",
+    location: "Área Metropolitana de la CDMX",
     headline:
       "Desarrollador de Software Junior / Practicante SWE · Informática UNAM · Google Student Ambassador 2026",
     gsaBadge: "Google Student Ambassador 2026",
