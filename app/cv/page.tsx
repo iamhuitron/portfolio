@@ -50,6 +50,7 @@ interface CvContent {
   printLabel: string;
   pdfHref: string;
   pdfFilename: string;
+  location: string;
   headline: string;
   gsaBadge: string;
   availabilityBadge: string;
@@ -74,6 +75,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
     printLabel: "Print / Save PDF",
     pdfHref: "/cv/CV_Ian_Miguel_Delgado_EN.pdf",
     pdfFilename: "CV_Ian_Miguel_Delgado_EN.pdf",
+    location: "Mexico (Remote)",
     headline:
       "Junior Software Developer / SWE Intern · UNAM Informatics · Google Student Ambassador 2026",
     gsaBadge: "Google Student Ambassador 2026",
@@ -129,7 +131,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
       {
         role: "Accounting & Administrative Assistant",
         period: "Apr 2025 – Nov 2025",
-        org: "Municipal Government of Zumpango",
+        org: "Municipality of Zumpango",
         bullets: [
           "Managed ledger entries, accounts payable/receivable, and fiscal reconciliations in Aspel and Microsoft Excel with numerical integrity.",
           "Supported internal financial audit reviews and taxpayer administrative inquiries under municipal compliance procedures.",
@@ -212,6 +214,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
     printLabel: "Imprimir / Guardar PDF",
     pdfHref: "/cv/CV_Ian_Miguel_Delgado_ES.pdf",
     pdfFilename: "CV_Ian_Miguel_Delgado_ES.pdf",
+    location: "México",
     headline:
       "Desarrollador de Software Junior / Practicante SWE · Informática UNAM · Google Student Ambassador 2026",
     gsaBadge: "Google Student Ambassador 2026",
@@ -267,7 +270,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
       {
         role: "Auxiliar Contable y Administrativo",
         period: "Abr 2025 – Nov 2025",
-        org: "Palacio Municipal de Zumpango",
+        org: "Municipio de Zumpango",
         bullets: [
           "Gestioné registros contables, cuentas por cobrar/pagar y conciliaciones en Aspel y Microsoft Excel con rigor de integridad numérica.",
           "Apoyé en revisiones de auditoría financiera interna y atención administrativa a contribuyentes bajo normatividad municipal.",
@@ -456,7 +459,7 @@ export default function CvPage() {
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted print:text-neutral-700">
             <span className="inline-flex items-center gap-1.5">
               <MapPin size={13} className="text-accent print:text-neutral-600" />
-              {SITE.location}
+              {copy.location}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Phone size={13} className="text-accent print:text-neutral-600" />

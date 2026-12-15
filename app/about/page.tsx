@@ -101,7 +101,7 @@ export default function AboutPage() {
                 </h2>
                 <span className="font-mono text-xs text-muted">Apr 2025 – Nov 2025</span>
               </div>
-              <p className="mt-1 text-muted">Municipal Government of Zumpango</p>
+              <p className="mt-1 text-muted">Municipality of Zumpango</p>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
                 Bank reconciliation, ledger control (Aspel &amp; Excel), and fiscal compliance reporting backed by a technical degree in Fiscal-Accounting Computing. Statix and CFDI Sentinel grew directly out of this domain experience.
               </p>
