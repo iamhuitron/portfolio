@@ -84,7 +84,7 @@ export default function AboutPage() {
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="font-display text-xl text-paper">
-                  Co-Founder &amp; Software Developer
+                  Founder &amp; Software Developer
                 </h2>
                 <span className="font-mono text-xs text-muted">2026 – Present</span>
               </div>
