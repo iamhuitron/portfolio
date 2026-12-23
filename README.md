@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Design_System-Sartorial_Dark_Editorial-1B3B2B?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="Design System" />
 </p>
 
-> Miguel Delgado's personal engineering portfolio — Next.js 16, React 19, TypeScript, Tailwind CSS v4. Project data pulls live from the GitHub REST API (stars, primary language, last commit), so updating a repo updates the site automatically.
+> Miguel Huitrón's personal engineering portfolio — Next.js 16, React 19, TypeScript, Tailwind CSS v4. Project data pulls live from the GitHub REST API (stars, primary language, last commit), so updating a repo updates the site automatically.
 
 ---
 

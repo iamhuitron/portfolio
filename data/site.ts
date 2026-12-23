@@ -4,7 +4,7 @@
 export type PageTheme = "home" | "projects" | "about" | "contact";
 
 export const SITE = {
-  name: "Miguel Delgado",
+  name: "Miguel Huitrón",
   fullName: "Ian Miguel Delgado Huitron",
   handle: "@iamhuitron",
   githubUsername: "iamhuitron",

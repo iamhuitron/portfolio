@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
               fontFamily: "serif",
             }}
           >
-            Ian Miguel Delgado
+            Miguel Huitrón
           </div>
           <div
             style={{

@@ -26,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SEO_TITLE = "Miguel Delgado — Full-Stack & Frontend Software Engineer";
+const SEO_TITLE = "Miguel Huitrón — Full-Stack & Frontend Software Engineer";
 const SEO_DESCRIPTION =
-  "Miguel Delgado — Full-Stack & Frontend Engineer (Next.js, TypeScript, Python) & Google Student Ambassador building FinTech and data-driven web apps.";
+  "Miguel Huitrón — Full-Stack & Frontend Engineer (Next.js, TypeScript, Python) & Google Student Ambassador building FinTech and data-driven web apps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.siteUrl),
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Miguel Delgado — Full-Stack & Frontend Engineer Portfolio",
+        alt: "Miguel Huitrón — Full-Stack & Frontend Engineer Portfolio",
       },
     ],
   },
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Miguel Delgado",
+  name: "Miguel Huitrón",
   alternateName: "Ian Miguel Delgado Huitron",
   url: SITE.siteUrl,
   jobTitle: "Full-Stack & Frontend Software Engineer",

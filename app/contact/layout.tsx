@@ -4,7 +4,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Miguel Delgado about software engineering internships and focused collaborations.",
+    "Contact Miguel Huitrón about software engineering internships and focused collaborations.",
   alternates: {
     canonical: "/contact",
   },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "/contact",
     title: `Contact — ${SITE.name}`,
     description:
-      "Contact Miguel Delgado about software engineering internships and focused collaborations.",
+      "Contact Miguel Huitrón about software engineering internships and focused collaborations.",
   },
 };
 
