@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { SITE } from "@/data/site";
@@ -72,6 +72,19 @@ export function AboutPreview() {
                 <ArrowRight
                   size={13}
                   className="transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
+              <Link
+                href="https://xaol.iamhuitron.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-muted transition-colors duration-300 hover:text-paper"
+              >
+                XAOL Studio
+                <ArrowUpRight
+                  size={13}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden
                 />
               </Link>

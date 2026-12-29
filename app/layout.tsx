@@ -87,6 +87,7 @@ const PERSON_JSON_LD = {
   worksFor: {
     "@type": "Organization",
     name: "XAOL Software Studio",
+    url: "https://xaol.iamhuitron.dev",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",

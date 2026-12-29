@@ -1,4 +1,4 @@
-import { Award, Briefcase, GraduationCap, Sparkles } from "lucide-react";
+import { Award, Briefcase, GraduationCap, Sparkles, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Chip } from "@/components/ui/Chip";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -88,7 +88,17 @@ export default function AboutPage() {
                 </h2>
                 <span className="font-mono text-xs text-muted">2026 – Present</span>
               </div>
-              <p className="mt-1 text-muted">XAOL Software Studio</p>
+              <p className="mt-1">
+                <a
+                  href="https://xaol.iamhuitron.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-accent transition-colors hover:underline"
+                >
+                  XAOL Software Studio
+                  <ArrowUpRight size={13} aria-hidden />
+                </a>
+              </p>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
                 Architecting and shipping full-stack web applications, deterministic TypeScript POS/fiscal engines (PyME Manager Core), and custom digital tools for local SMEs.
               </p>

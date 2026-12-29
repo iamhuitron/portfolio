@@ -145,7 +145,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
         meta: "Sep – Nov 2026",
         stack: "Python · TypeScript · Next.js · Web Workers · Vitest · unittest · GitHub Actions",
         links: [
-          { label: "xaol-website.vercel.app/demo/sat-sentinel.html", href: "https://xaol-website.vercel.app/demo/sat-sentinel.html" },
+          { label: "xaol.iamhuitron.dev/demo/sat-sentinel.html", href: "https://xaol.iamhuitron.dev/demo/sat-sentinel.html" },
           { label: "cfdi-sentinel", href: "https://github.com/iamhuitron/cfdi-sentinel" },
           { label: "cfdi-sat-engine", href: "https://github.com/iamhuitron/cfdi-sat-engine" },
         ],
@@ -284,7 +284,7 @@ const CV_COPY: Record<CvLang, CvContent> = {
         meta: "Sep – Nov 2026",
         stack: "Python · TypeScript · Next.js · Web Workers · Vitest · unittest · GitHub Actions",
         links: [
-          { label: "xaol-website.vercel.app/demo/sat-sentinel.html", href: "https://xaol-website.vercel.app/demo/sat-sentinel.html" },
+          { label: "xaol.iamhuitron.dev/demo/sat-sentinel.html", href: "https://xaol.iamhuitron.dev/demo/sat-sentinel.html" },
           { label: "cfdi-sentinel", href: "https://github.com/iamhuitron/cfdi-sentinel" },
           { label: "cfdi-sat-engine", href: "https://github.com/iamhuitron/cfdi-sat-engine" },
         ],

@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     images: { useReadme: true },
     links: {
       github: "https://github.com/iamhuitron/cfdi-sentinel",
-      live: "https://xaol-website.vercel.app/demo/sat-sentinel.html",
+      live: "https://xaol.iamhuitron.dev/demo/sat-sentinel.html",
     },
   },
   {
@@ -190,7 +190,7 @@ export const PROJECTS: Project[] = [
     images: { useReadme: true },
     links: {
       github: "https://github.com/Xaol-Studio/pyme-manager-core",
-      live: "https://xaol-website.vercel.app/demo/pyme-manager.html",
+      live: "https://xaol.iamhuitron.dev/demo/pyme-manager.html",
     },
   },
   {
