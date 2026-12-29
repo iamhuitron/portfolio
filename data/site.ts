@@ -20,8 +20,8 @@ export const SITE = {
   phone: "+52 593 126 9253",
 
   github: "https://github.com/iamhuitron",
-  siteUrl: "https://iamhuitron.vercel.app",
-  url: "https://iamhuitron.vercel.app",
+  siteUrl: "https://iamhuitron.dev",
+  url: "https://iamhuitron.dev",
 } as const;
 
 export const CORE_STACK = [

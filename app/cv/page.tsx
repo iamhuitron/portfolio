@@ -497,7 +497,7 @@ export default function CvPage() {
               className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-accent print:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <Globe size={13} className="text-accent print:text-neutral-600" />
-              iamhuitron.vercel.app
+              iamhuitron.dev
             </a>
           </div>
         </header>

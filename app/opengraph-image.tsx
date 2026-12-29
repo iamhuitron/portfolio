@@ -96,7 +96,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Next.js · TypeScript · React Native · Python · DuckDB</span>
-          <span style={{ color: "#B89758" }}>iamhuitron.vercel.app</span>
+          <span style={{ color: "#B89758" }}>iamhuitron.dev</span>
         </div>
       </div>
     ),
