@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
+import { Analytics } from "@vercel/analytics/next";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
 import { SITE } from "@/data/site";
@@ -134,6 +135,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </MotionConfig>
+        <Analytics />
       </body>
     </html>
   );
