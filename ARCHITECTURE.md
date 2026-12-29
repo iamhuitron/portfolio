@@ -70,7 +70,7 @@ sequenceDiagram
     participant GitHub as GitHub REST API
     participant StaticData as Static Registry (data/projects.ts)
 
-    Recruiter->>Browser: Requests iamhuitron.vercel.app
+    Recruiter->>Browser: Requests iamhuitron.dev
     Browser->>NextServer: GET /
     NextServer->>StaticData: getSelectedProjects()
     NextServer->>GitHub: Fetch live repo metadata & stars (lib/github.ts)

@@ -6,7 +6,7 @@
 </p>
 
 <p align="left">
-  <a href="https://iamhuitron.vercel.app/"><img src="https://img.shields.io/badge/PRODUCTION_URL-iamhuitron.vercel.app-B89758?style=for-the-badge&logo=vercel&logoColor=FAF8F5&labelColor=141210" alt="Live Site" /></a>
+  <a href="https://iamhuitron.dev/"><img src="https://img.shields.io/badge/PRODUCTION_URL-iamhuitron.dev-B89758?style=for-the-badge&logo=vercel&logoColor=FAF8F5&labelColor=141210" alt="Live Site" /></a>
   <a href="https://github.com/iamhuitron"><img src="https://img.shields.io/badge/AUTHOR-@iamhuitron-1D1A16?style=for-the-badge&logo=github&logoColor=D4B87A&labelColor=141210" alt="Author" /></a>
   <a href="https://github.com/Xaol-Studio"><img src="https://img.shields.io/badge/STUDIO-@Xaol--Studio-1D1A16?style=for-the-badge&logo=github&logoColor=D4B87A&labelColor=141210" alt="Studio" /></a>
 </p>
